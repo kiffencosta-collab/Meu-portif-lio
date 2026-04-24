@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiffen Costa | Portfólio</title>
+  <meta name="description" content="Portfólio de Kiffen Costa - Designer, Desenvolvedor e Analista de Sistemas">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF6B6B'/%3E%3Cstop offset='25%25' stop-color='%23FECB6E'/%3E%3Cstop offset='50%25' stop-color='%234ECDC4'/%3E%3Cstop offset='75%25' stop-color='%23945BBA'/%3E%3Cstop offset='100%25' stop-color='%23FF6B6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23g)' stroke='white' stroke-width='3'/%3E%3Ctext x='50' y='67' font-size='40' text-anchor='middle' fill='white' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons (opcional, mas útil) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Seu CSS (vamos criar juntos) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* ========================================
+   VARIÁVEIS (Psicologia das Cores)
+   ======================================== */
+:root {
+  /* Cores principais - Tecnologia & Confiança */
+  --primary-dark: #0A192F;      /* Azul muito escuro - profundidade, segurança */
+  --primary: #1E3A5F;           /* Azul médio - inteligência, estabilidade */
+  --primary-light: #2A5F8F;     /* Azul mais claro - inovação, clareza */
+  --accent: #00B4D8;            /* Ciano - tecnologia, modernidade, foco */
+  --accent-hover: #0096B4;      /* Ciano escuro - ação */
+  
+  /* Cores neutras - Equilíbrio & Profissionalismo */
+  --gray-100: #F5F7FA;          /* Fundo claro - espaço, organização */
+  --gray-200: #E4E7EB;          /* Bordas suaves */
+  --gray-300: #CBD5E1;          /* Elementos secundários */
+  --gray-600: #64748B;          /* Texto secundário */
+  --gray-800: #1E293B;          /* Texto principal */
+  --gray-900: #0F172A;          /* Texto escuro */
+  
+  /* Cores de suporte */
+  --white: #FFFFFF;
+  --success: #10B981;           /* Verde - ação positiva */
+  
+  /* Espaçamentos */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+  
+  /* Tipografia */
+  --font-primary: 'Inter', sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* BORDAS - Atualizado para 2rem */
+  --radius-sm: 1rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-full: 50%;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--gray-800);
+  background-color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  color: var(--primary-dark);
+  position: relative;
+  padding-bottom: var(--spacing-sm);
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========================================
+   BOTÕES (Todos com border-radius: 2rem)
+   ======================================== */
+.btn {
+  display: inline-block;
+  padding: 0.875rem 2rem;
+  border-radius: 2rem;  /* ATUALIZADO */
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-dark);
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-dark);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Botão secundário (azul escuro com borda) */
+.btn-color-2 {
+  background: transparent;
+  color: #0A192F;
+  border: 2px solid #0A192F;
+  padding: 0.875rem 2rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-color-2:hover {
+  background: #0A192F;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Botão primário (azul gradiente) */
+.btn-color-1 {
+  background: linear-gradient(135deg, #00B4D8 0%, #2A5F8F 100%);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.contact-form input[name="subject"] {
+  padding: 0.875rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 2rem;
+  font-family: var(--font-primary);
+  transition: var(--transition);
+}
+
+.contact-form input[name="subject"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+}
+
+.btn-color-1:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  background: linear-gradient(135deg, #2A5F8F 0%, #00B4D8 100%);
+}
+
+/* ========================================
+   HEADER (NAVEGAÇÃO)
+   ======================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  z-index: 1000;
+  padding: 1rem 0;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  z-index: 1001;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--gray-800);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+  width: 100%;
+}
+
+.nav-list a:hover {
+  color: var(--accent);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: var(--primary-dark);
+  z-index: 1001;
+  padding: 0.5rem;
+}
+
+/* RESPONSIVIDADE DO MENU */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .nav {
+    position: static;
+  }
+  
+  .nav-list {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 300px;
+    height: 100vh;
+    background: var(--white);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    transition: right 0.3s ease;
+    gap: 2rem;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    margin: 0;
+    list-style: none;
+  }
+  
+  .nav-list.active {
+    right: 0;
+  }
+  
+  .nav-list a {
+    font-size: 1.25rem;
+    padding: 0.5rem;
+  }
+  
+  /* Overlay quando menu está aberto */
+  .nav-list.active::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-list {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--gray-800);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+  width: 100%;
+}
+
+.nav-list a:hover {
+  color: var(--accent);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: var(--primary-dark);
+}
+
+/* ========================================
+   HERO (HOME) - COM IMAGEM CIRCULAR
+   ======================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9eef3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Imagem circular NO HERO */
+.hero-image {
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+}
+
+.profile-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+}
+
+.profile-circle:hover {
+  transform: scale(1.05);
+  border-color: var(--primary-light);
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--gray-900);
+}
+
+.hero h1 span {
+  color: var(--accent);
+  position: relative;
+  display: inline-block;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--gray-600);
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.social-links a {
+  color: var(--gray-600);
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   SOBRE 
+   ======================================== */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  color: var(--gray-600);
+}
+
+.about-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--gray-100);
+  border-radius: 2rem;  /* ATUALIZADO */
+}
+
+.about-info div {
+  font-size: 0.9rem;
+}
+
+.about-info strong {
+  color: var(--primary-dark);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.about-image {
+  border-radius: 2rem;  /* ATUALIZADO */
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  transition: var(--transition);
+}
+
+.about-image:hover img {
+  transform: scale(1.02);
+}
+
+/* ========================================
+   HABILIDADES
+   ======================================== */
+.skills {
+  background: var(--gray-100);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.skill-card {
+  background: var(--white);
+  padding: var(--spacing-md);
+  border-radius: 2rem;  /* ATUALIZADO */
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.skill-card i {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.skill-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--primary-dark);
+}
+
+.skill-card p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   PROJETOS
+   ======================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.project-card {
+  background: var(--white);
+  border-radius: 2rem;  /* ATUALIZADO */
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid var(--gray-200);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-image {
+  overflow: hidden;
+  height: 220px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.05);
+}
+
+.project-info {
+  padding: 1.5rem;
+}
+
+.project-info h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-dark);
+}
+
+.project-info p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.project-tech {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-links a {
+  text-decoration: none;
+  color: var(--primary-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.project-links a:hover {
+  color: var(--accent);
+}
+
+/* ========================================
+   CONTATO 
+   ======================================== */
+.contact {
+  background: linear-gradient(135deg, var(--gray-100) 0%, var(--white) 100%);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--white);
+  border-radius: 2rem;  /* ATUALIZADO */
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.contact-item:hover {
+  transform: translateX(5px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-item i {
+  font-size: 1.75rem;
+  color: var(--accent);
+}
+
+.contact-item h4 {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-bottom: 0.25rem;
+}
+
+.contact-item p {
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.875rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 2rem;  /* ATUALIZADO */
+  font-family: var(--font-primary);
+  transition: var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+}
+
+/* BOTÃO ENVIAR CENTRALIZADO */
+.contact-form button {
+  align-self: center;  /* CENTRALIZADO */
+  width: 50%;
+
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+  background: var(--primary-dark);
+  color: var(--white);
+  padding: var(--spacing-md) 0;
+  text-align: center;
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-social a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.25rem;
+  transition: var(--transition);
+}
+
+.footer-social a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ======================================== */
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 2rem;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .profile-circle {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .about-content {
+    gap: var(--spacing-md);
+  }
+}
+
+/* Mobile (até 768px) */
+@media (max-width: 768px) {
+  :root {
+    --spacing-xl: 4rem;
+    --spacing-lg: 3rem;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .nav-list {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: var(--white);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem;
+    transition: var(--transition);
+    gap: 1.5rem;
+  }
+  
+  .nav-list.active {
+    left: 0;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .profile-circle {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+  }
+  
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile pequeno (até 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .profile-circle {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .skill-card,
+  .project-card {
+    border-radius: 1.5rem;
+  }
+  
+  .contact-item {
+    flex-direction: column;
+    text-align: center;
+    border-radius: 1.5rem;
+  }
+  
+  .contact-form button {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Tablets landscape (1024px - 1366px) */
+@media (min-width: 1025px) and (max-width: 1366px) {
+  .container {
+    max-width: 1100px;
+  }
+  
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop grande (acima de 1600px) */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1400px;
+  }
+  
+  .hero h1 {
+    font-size: 4rem;
+  }
+  
+  .profile-circle {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+  </style>
+  
+</head>
+
+<body>
+
+  <!-- HEADER / NAVEGAÇÃO -->
+ <!-- HEADER / NAVEGAÇÃO -->
+<header class="header">
+  <div class="container">
+    <a href="#home" class="logo">Bem-vindo</a>
+    <nav class="nav">
+      <ul class="nav-list">
+        <li><a href="#home">Início</a></li>
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#skills">Habilidades</a></li>
+        <li><a href="#projects">Projetos</a></li>
+        <li><a href="#contact">Contatos</a></li>
+      </ul>
+    </nav>
+    <button class="mobile-menu-btn" id="menuBtn">
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+ <!-- Favicons -->
+<link rel="icon" type="image/x-icon" href="https://icons8.com/favicon.ico">
+</header>
+
+  <main>
+
+    <!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <!-- NOVA IMAGEM CIRCULAR -->
+      <div class="hero-image">
+        <img src="./assets/img/Kiffen's pic.png" alt="Kiffen Costa" class="profile-circle">
+      </div>
+      <h1>Olá, eu sou <span>Kiffen Costa</span></h1>
+      <p>Designer | Desenvolvedor | Analista de Sistemas</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">Ver Projetos</a>
+        <a href="#contact" class="btn btn-secondary">Fale Comigo</a>
+      </div>
+     <div class="social-links">
+        <a href="https://github.com/kiffencosta-collab" target="_blank"><i class="bi bi-github"></i></a>
+        <a href="https://wa.me/244933459515" target="_blank"><i class="bi bi-whatsapp"></i></a>
+    </div>
+    </div>
+  </div>
+</section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">Sobre mim</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>Sou Kiffen Costa, apaixonado por tecnologia e design. Com experiência em desenvolvimento web, análise de sistemas e criação de soluções digitais completas.</p>
+            <p>Meu objetivo é transformar ideias em projetos funcionais, bonitos e que resolvam problemas reais.</p>
+            <div class="about-info">
+              <div><strong>Nome:</strong> Kiffen Costa</div>
+              <div><strong>Localização:</strong> Angola</div>
+              <div><strong>Email:</strong> kiffencosta@gmail.com</div>
+              <div><strong>Disponibilidade:</strong> Freelancer / CLT</div>
+            </div>
+            <div class="btn-container">
+          <button
+            class="btn btn-color-2"
+            onclick="window.open('./assets/pdf/Kiffen.pdf')"
+          >
+            Baixar CV
+          </button>
+        </div>
+          </div>
+          <div class="about-image">
+            <img src="./assets/img/Kiffen's pic.png" alt="Kiffen Costa">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO HABILIDADES (simplificada) -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2 class="section-title">Habilidades</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <i class="bi bi-code-slash"></i>
+            <h3>Desenvolvimento</h3>
+            <p>HTML, CSS, JavaScript</p>
+          </div>
+          <div class="skill-card">
+            <i class="bi bi-palette"></i>
+            <h3>Design</h3>
+            <p>UI/UX, Figma, Adobe XD, Prototipagem</p>
+          </div>
+          <div class="skill-card">
+            <i class="bi bi-graph-up"></i>
+            <h3>Análise</h3>
+            <p>Modelagem de sistemas, Requisitos, Scrum</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO PROJETOS - SIMPLIFICADA -->
+<section id="projects" class="projects">
+  <div class="container">
+    <h2 class="section-title">Meus Projetos</h2>
+    <div class="projects-grid">
+      
+      <!-- Projeto Único -->
+      <div class="project-card">
+        <div class="project-image">
+          <img src="./assets/img/gestão de docs.png" alt="Projeto">
+          <div class="project-badge">PDF Disponível</div>
+        </div>
+        <div class="project-info">
+          <h3>Sistema de Gestão de Documentos</h3>
+          <p>Sistema de Gestão de Documentos • Em desenvolvimento • Organização + Segurança + Eficiência.</p>
+          <div class="project-tech">PlantUML</div>
+          <div class="project-links">
+        <div class="btn-container">
+          <button
+            class="btn btn-color-2"
+            onclick="window.open('./assets/pdf/Gestão de Documentos.pdf')"
+          >
+            Ver pdf
+          </button>
+        </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-title">Vamos conversar?</h2>
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="bi bi-envelope"></i>
+          <div>
+            <h4>Email</h4>
+            <p>kiffen@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-whatsapp"></i>
+          <div>
+            <h4>WhatsApp</h4>
+            <p>+244 933 459 515</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-geo-alt"></i>
+          <div>
+            <h4>Localização</h4>
+            <p>Viana, Luanda</p>
+          </div>
+        </div>
+      </div>
+
+<!-- FORMULÁRIO COM FORMSPREE -->
+<form class="contact-form" id="contactForm" action="https://formspree.io/f/meevnznn" method="POST">
+  
+  <!-- Campo escondido para evitar spam (opcional mas recomendado) -->
+  <input type="text" name="_gotcha" style="display:none">
+  
+  <!-- Campos do formulário -->
+  <input type="text" name="name" placeholder="Seu nome" required>
+  <input type="email" name="email" placeholder="Seu email" required>
+  <input type="text" name="subject" placeholder="Assunto" required>
+  <textarea name="message" rows="5" placeholder="Sua mensagem" required></textarea>
+  
+  <!-- Botão de envio -->
+  <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+  
+  <!-- Mensagens de feedback (vão aparecer aqui) -->
+  <div id="formStatus" class="form-status"></div>
+</form>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Kiffen Costa. Todos os direitos reservados.</p>
+      <div class="footer-social">
+        <a href="" target="_blank"><i class="bi bi-github"></i></a>
+        <a href="https://wa.me/244933459515" target="_blank"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile menu script -->
+
+<script>
+  // ========================================
+  // MENU BURGER - Mobile
+  // ========================================
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.querySelector('.nav-list');
+  const navLinks = document.querySelectorAll('.nav-list a');
+
+  // Abrir/fechar menu
+  if (menuBtn && navList) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navList.classList.toggle('active');
+      
+      // Mudar ícone do botão
+      const icon = menuBtn.querySelector('i');
+      if (navList.classList.contains('active')) {
+        icon.classList.remove('bi-list');
+        icon.classList.add('bi-x');
+      } else {
+        icon.classList.remove('bi-x');
+        icon.classList.add('bi-list');
+      }
+    });
+  }
+
+  // Fechar menu ao clicar em um link
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navList.classList.remove('active');
+      if (menuBtn) {
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+          icon.classList.remove('bi-x');
+          icon.classList.add('bi-list');
+        }
+      }
+    });
+  });
+
+  // Fechar menu ao clicar fora
+  document.addEventListener('click', (e) => {
+    if (navList && navList.classList.contains('active')) {
+      if (!navList.contains(e.target) && !menuBtn.contains(e.target)) {
+        navList.classList.remove('active');
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+          icon.classList.remove('bi-x');
+          icon.classList.add('bi-list');
+        }
+      }
+    }
+  });
+
+  // Ativar link ativo no scroll
+  const sections = document.querySelectorAll('section');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      const sectionHeight = section.clientHeight;
+      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // ========================================
+  // MODAL PDF - Visualizar documento
+  // ========================================
+  document.addEventListener('DOMContentLoaded', function() {
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const closeModalBtns = document.querySelectorAll('.pdf-modal-close, .btn-close-modal');
+    const pdfLink = document.querySelector('.pdf-link');
+
+    // Função para abrir modal
+    function openPdfModal(pdfUrl) {
+      if (pdfModal && pdfFrame) {
+        pdfFrame.src = pdfUrl;
+        pdfModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // Função para fechar modal
+    function closePdfModal() {
+      if (pdfModal && pdfFrame) {
+        pdfFrame.src = '';
+        pdfModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Evento do link do PDF
+    if (pdfLink) {
+      pdfLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const pdfUrl = pdfLink.getAttribute('data-pdf');
+        
+        if (pdfUrl) {
+          // Tenta carregar o PDF
+          fetch(pdfUrl)
+            .then(response => {
+              if (response.ok) {
+                openPdfModal(pdfUrl);
+              } else {
+                alert('Erro: Arquivo PDF não encontrado!\n\nCaminho procurado: ' + pdfUrl + '\n\nVerifique se o arquivo existe na pasta correta.');
+              }
+            })
+            .catch(error => {
+              alert('Erro ao carregar o PDF.\n\nDetalhes: ' + error.message + '\n\nCaminho: ' + pdfUrl);
+            });
+        } else {
+          alert('Nenhum PDF configurado para este link.');
+        }
+      });
+    } else {
+      console.log('Link .pdf-link não encontrado na página');
+    }
+
+    // Fechar modal pelos botões
+    closeModalBtns.forEach(btn => {
+      btn.addEventListener('click', closePdfModal);
+    });
+
+    // Fechar modal clicando fora do conteúdo
+    if (pdfModal) {
+      pdfModal.addEventListener('click', function(e) {
+        if (e.target === pdfModal) {
+          closePdfModal();
+        }
+      });
+    }
+
+    // Fechar modal com tecla ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && pdfModal && pdfModal.classList.contains('active')) {
+        closePdfModal();
+      }
+    });
+  });
+</script>
+</body>
+
+</html>
